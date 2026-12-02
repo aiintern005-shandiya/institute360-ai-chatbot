@@ -1,0 +1,11 @@
+Institute 360 is a training institute that helps students learn AI, data science and software skills.
+
+Courses offered: AI and Data Science, Python Full Stack Development, Power BI and Data Analytics.
+
+Course duration: Each course runs for 3 months with classes on weekdays.
+
+Class timings: Morning batch 9 AM to 12 PM, and evening batch 5 PM to 8 PM.
+
+Internship: Students can do internship projects such as building chatbots with REST APIs.
+
+Contact: Please contact the Institute 360 office for fees and admission details.

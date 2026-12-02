@@ -1,0 +1,27 @@
+Introduction to Artificial Intelligence
+
+Artificial Intelligence (AI) is a technology
+that enables computers to perform tasks that
+normally require human intelligence.
+
+Machine Learning is a part of Artificial
+Intelligence. It allows computers to learn
+from data and improve their performance.
+
+Deep Learning is a subset of Machine Learning.
+It uses neural networks to process large
+amounts of data.
+
+Python is a popular programming language
+used in Artificial Intelligence, Machine
+Learning, and Data Science.
+
+Embeddings convert text into numerical vectors.
+These vectors help computers understand
+similarity between different pieces of text.
+
+A Vector Database stores embeddings and helps
+retrieve relevant information using similarity
+search.
+
+ChromaDB is an example of a vector database.
