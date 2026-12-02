@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+body {
+    background: radial-gradient(circle at 70% 10%, #2a1245 0%, #08060e 55%) !important;
+}
+
+.glow {
+    animation: floaty 3s ease-in-out infinite;
+}
+
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.input-box:focus-within {
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 25px #a855f755 !important;
+}
+
+.send-btn:hover {
+    transform: scale(1.08);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #59367b;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+</style>
+     <style>
+.message {
+    animation: slideUp 0.35s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.bot {
+    box-shadow: 0 4px 20px #8b5cf622;
+}
+
+.message.user {
+    background: linear-gradient(135deg, #7c3aed, #55218a);
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Institute 360 AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #08060e;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 270px;
+    background: #100c19;
+    border-right: 1px solid #30213f;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: 0.3s;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg,#a855f7,#6d28d9);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.logo h2 {
+    font-size: 17px;
+    letter-spacing: 0.5px;
+}
+
+.new-chat {
+    background: linear-gradient(135deg,#8135d9,#5521a8);
+    border: none;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.search {
+    background: #1b1426;
+    border: 1px solid #39264e;
+    padding: 13px;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.search::placeholder {
+    color: #9986ad;
+}
+
+.heading {
+    color: #9c83b6;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 0 5px 15px;
+}
+
+.chat-history {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    color: #c5b6d4;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.history-item:hover {
+    background: #261936;
+}
+
+.sidebar-bottom {
+    border-top: 1px solid #30213f;
+    padding-top: 15px;
+}
+
+.side-option {
+    padding: 13px;
+    color: #d4c4e6;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+.side-option:hover {
+    background: #261936;
+}
+
+.account {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 5px;
+}
+
+.avatar {
+    background: linear-gradient(135deg,#a855f7,#6d28d9);
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    height: 65px;
+    border-bottom: 1px solid #241932;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.status {
+    color: #c6a5e8;
+    font-size: 12px;
+}
+
+.status span {
+    color: #b76bff;
+}
+
+/* WELCOME */
+
+.welcome {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    overflow-y: auto;
+}
+
+.glow {
+    width: 85px;
+    height: 85px;
+    border-radius: 25px;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    background: linear-gradient(135deg,#a855f7,#4c1d95);
+    box-shadow: 0 0 45px #8129c955;
+    margin-bottom: 25px;
+}
+
+.tagline {
+    color: #bb86f5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.welcome h1 {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.welcome h1 span {
+    background: linear-gradient(90deg,#c084fc,#8b5cf6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.description {
+    color: #a89ab8;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 35px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.card {
+    background: linear-gradient(145deg,#1b1428,#120e1c);
+    border: 1px solid #39244e;
+    padding: 22px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+    box-shadow: 0 5px 25px #8b5cf633;
+}
+
+.card-icon {
+    font-size: 25px;
+    color: #c084fc;
+    margin-bottom: 13px;
+}
+
+.card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.card p {
+    font-size: 12px;
+    color: #9e8cac;
+}
+
+/* MESSAGES */
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 9%;
+    display: none;
+}
+
+.message {
+    padding: 15px 18px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    max-width: 80%;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.user {
+    background: #55218a;
+    margin-left: auto;
+}
+
+.bot {
+    background: #1b1428;
+    border: 1px solid #39244e;
+    margin-right: auto;
+}
+
+/* INPUT */
+
+.input-area {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 15px 20px 20px;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    background: #171020;
+    border: 1px solid #59367b;
+    border-radius: 18px;
+    padding: 10px 12px;
+    box-shadow: 0 0 20px #8b5cf61c;
+}
+
+.input-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 13px;
+    font-size: 14px;
+}
+
+.input-box input::placeholder {
+    color: #9683a9;
+}
+
+.send-btn {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#a855f7,#6d28d9);
+    border: none;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.send-btn:hover {
+    box-shadow: 0 0 18px #a855f7;
+}
+
+.footer {
+    color: #756582;
+    text-align: center;
+    font-size: 11px;
+    margin-top: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+    .sidebar {
+        position: absolute;
+        z-index: 10;
+        height: 100%;
+        left: -270px;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 95%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        <h2>INSTITUTE 360 AI</h2>
+    </div>
+
+    <button class="new-chat" onclick="newChat()">
+        ＋ &nbsp; New Chat
+    </button>
+
+    <input
+        class="search"
+        id="search"
+        placeholder="⌕ Search conversations"
+        oninput="searchChats()"
+    >
+
+    <div class="heading">RECENT CONVERSATIONS</div>
+
+    <div class="chat-history" id="history">
+        <p style="color:#806d91;font-size:12px;padding:10px">
+            Your chats will appear here.
+        </p>
+    </div>
+
+    <div class="sidebar-bottom">
+
+        <div class="side-option" onclick="toggleDark()">
+            ☾ &nbsp; Toggle theme
+        </div>
+
+        <div class="account">
+            <div class="avatar">S</div>
+            <div>
+                <b style="font-size:13px">My Account</b>
+                <p style="font-size:11px;color:#9986ad;margin-top:4px">
+                    Personal workspace
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <div class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="status"><span>●</span> AI ASSISTANT</div>
+    </div>
+
+    <!-- WELCOME -->
+
+    <section class="welcome" id="welcome">
+
+        <div class="glow">✦</div>
+
+        <div class="tagline">WELCOME TO YOUR AI WORLD</div>
+
+        <h1>Think Beyond <span>Limits.</span></h1>
+
+        <p class="description">
+            Your intelligent space to learn, create, explore and innovate.
+            Let's turn your ideas into reality.
+        </p>
+
+        <div class="cards">
+
+            <div class="card" onclick="useSuggestion('Teach me a new topic')">
+                <div class="card-icon">✧</div>
+                <h3>AI Learning</h3>
+                <p>Discover and learn anything new.</p>
+            </div>
+
+            <div class="card" onclick="useSuggestion('Give me creative ideas')">
+                <div class="card-icon">◈</div>
+                <h3>Creative Studio</h3>
+                <p>Explore your imagination.</p>
+            </div>
+
+            <div class="card" onclick="useSuggestion('Help me write a document')">
+                <div class="card-icon">✎</div>
+                <h3>Smart Writer</h3>
+                <p>Create professional content.</p>
+            </div>
+
+            <div class="card" onclick="useSuggestion('Help me write a program')">
+                <div class="card-icon">⌘</div>
+                <h3>Code Assistant</h3>
+                <p>Build and understand code.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CHAT -->
+
+    <section class="messages" id="messages"></section>
+
+    <!-- INPUT -->
+
+    <div class="input-area">
+
+        <div class="input-box">
+
+            <input
+                id="userMessage"
+                type="text"
+                placeholder="Ask Institute 360 AI anything..."
+                onkeydown="handleEnter(event)"
+            >
+
+            <button class="send-btn" onclick="sendMessage()">↑</button>
+
+        </div>
+
+        <div class="footer">
+            ✦ INSTITUTE 360 AI · YOUR SPACE TO INNOVATE
+        </div>
+
+    </div>
+
+</main>
+</div>
+
+<script>
+
+// ====== API SETTINGS (இங்க மட்டும் மாத்தினா போதும்) ======
+const API_URL = "/ask";
+
+let chats = JSON.parse(localStorage.getItem("instituteChats") || "[]");
+let currentChat = null;
+
+function saveChats() {
+    localStorage.setItem("instituteChats", JSON.stringify(chats));
+}
+
+function newChat() {
+    currentChat = null;
+    document.getElementById("messages").innerHTML = "";
+    document.getElementById("messages").style.display = "none";
+    document.getElementById("welcome").style.display = "flex";
+    document.getElementById("userMessage").value = "";
+    renderHistory();
+}
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function toggleDark() {
+    // This design uses dark mode as its default theme.
+    alert("Purple and black theme is already active!");
+}
+
+function useSuggestion(text) {
+    document.getElementById("userMessage").value = text;
+    sendMessage();
+}
+
+function handleEnter(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+}
+
+async function sendMessage() {
+    let input = document.getElementById("userMessage");
+    let message = input.value.trim();
+
+    if (message === "") return;
+
+    if (currentChat === null) {
+        currentChat = {
+            id: Date.now(),
+            title: message,
+            messages: []
+        };
+        chats.unshift(currentChat);
+    }
+
+    currentChat.messages.push({
+        sender: "user",
+        text: message
+    });
+
+    input.value = "";
+    renderMessages();
+    saveChats();
+    renderHistory();
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+           body: JSON.stringify({ question: message })
+        });
+
+        if (!response.ok) {
+            throw new Error("Server error: " + response.status);
+        }
+
+        const data = await response.json();
+        console.log("API response:", data);
+
+        currentChat.messages.push({
+            sender: "bot",
+            text: data.reply || data.answer || data.response || data.message || JSON.stringify(data)
+        });
+    } catch (error) {
+        console.error("API error:", error);
+        currentChat.messages.push({
+            sender: "bot",
+            text: "Backend connection failed. Please check the API server."
+        });
+    }
+
+    saveChats();
+    renderMessages();
+}
+
+function renderMessages() {
+
+    document.getElementById("welcome").style.display = "none";
+
+    let area = document.getElementById("messages");
+    area.style.display = "block";
+    area.innerHTML = "";
+
+    currentChat.messages.forEach(function(msg) {
+
+        let div = document.createElement("div");
+        div.className = "message " + msg.sender;
+
+        div.textContent = msg.sender === "user"
+            ? "You: " + msg.text
+            : "✦ Institute 360 AI: " + msg.text;
+
+        area.appendChild(div);
+
+    });
+
+    area.scrollTop = area.scrollHeight;
+}
+
+function renderHistory() {
+
+    let history = document.getElementById("history");
+    history.innerHTML = "";
+
+    if (chats.length === 0) {
+        history.innerHTML =
+        '<p style="color:#806d91;font-size:12px;padding:10px">Your chats will appear here.</p>';
+        return;
+    }
+
+    chats.forEach(function(chat) {
+
+        let item = document.createElement("div");
+        item.className = "history-item";
+        item.textContent = "◈  " + chat.title;
+
+        item.onclick = function() {
+            openChat(chat.id);
+        };
+
+        history.appendChild(item);
+    });
+}
+
+function openChat(id) {
+
+    currentChat = chats.find(function(chat) {
+        return chat.id === id;
+    });
+
+    if (!currentChat) return;
+
+    renderMessages();
+
+    if (window.innerWidth <= 700) {
+        document.getElementById("sidebar").classList.remove("open");
+    }
+}
+
+function searchChats() {
+
+    let value = document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll(".history-item").forEach(function(item) {
+        item.style.display =
+            item.textContent.toLowerCase().includes(value)
+            ? "block" : "none";
+    });
+}
+
+renderHistory();
+
+</script>
+
+</body>
+</html>
